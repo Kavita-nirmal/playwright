@@ -13,7 +13,7 @@ test('Authentication popup', async({browser}) => {
 });
 
 
-test.only('notification popup', async({browser}) => {
+test('notification popup', async({browser}) => {
 
     const context = await browser.newContext({
         permissions:[]
