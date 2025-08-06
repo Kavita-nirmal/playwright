@@ -1,0 +1,136 @@
+DATADRIVEN Testing
+
+
+Why Use Data-Driven Testing?
+
+Reduces duplicate code
+
+Makes tests more readable and maintainable
+
+Enables broader coverage with minimal code
+
+Easy to add more test cases by just adding data
+
+
+
+Fetching data through EXCEL file
+
+1. Install dependency by giving 'npm install exceljs' in terminal
+
+2. Go for extensions in vs code search for 'Excel viewer' & 'Excel Theme' and install both.
+
+3. To fetch data from excel add the required data to it.
+
+4. Add excel file in your framework by creating one testdata folder
+
+5. To fetch data from excel to your testscript write this code
+
+	import excel from "exceljs"
+
+	test('datafromexcel',async({})=>{
+
+    const book = new excel.Workbook()
+    await book.xlsx.readFile('./testdata/tdata.xlsx')
+    const sheet = book.getWorksheet('Sheet1')
+    const data = sheet.getRow(1).getCell(1).toString()
+    console.log(`$$$$$$$$$$$$$$ ${data}`);   
+	})
+
+6. Now use the data in your script where it is required
+
+7. To write the data into excel write this code
+
+	import excel from "exceljs"
+
+	test('Write data', async() => {
+        const book = new excel.Workbook()
+        await book.xlsx.readFile("./test/testdata/data.xlsx")
+
+       //writing data to same work sheet
+       const sheet = book.getWorksheet("Sheet1")
+       sheet.addRow(5).getCell(5).value='apple'
+       await book.xlsx.writeFile("./test/testdata/data.xlsx")
+
+	//writing data to new work sheet
+       await book.xlsx.readFile("./test/testdata/data.xlsx")
+       const sheet = book.addWorksheet('Sheet6')
+       sheet.addRow(6).getCell(6).value='mango'
+       await book.xlsx.writeFile("./test/testdata/data.xlsx")
+        
+    });
+
+
+8. You can also create generic utility for the excel instead of writing this code every time in your script & import the excel utility to your script & use it.
+
+
+
+
+Fetching data through JSON file
+
+
+1. Create one file with 'tdata.json' extension in testdata folder
+
+2. Add json object in 'tdata.json' by key & value pair
+
+	example: tdata.json
+
+		 {
+     			 "username": "student",
+     			 "password": "SuperSecretPassword!",
+  			 "url": "https://practicetestautomation.com/practice-test-login/"
+	 	  }
+
+3. In your script add import statement 'import tdata from "../testdata/tdata.json"' to access the tdata file 
+
+4. Write the script & call the data from the json file
+
+	example1: Running script by accessing one set of data
+
+		
+		import tdata from "../testdata/tdata.json"
+		import {test,expect} from "@playwright/test"
+
+		test('Login',async({page})=>{
+    
+		await page.goto(tdata.url)
+		await page.setViewportSize({ width: 1920, height: 1080 });
+		await page.locator('#username').fill(tdata.username)
+		await page.locator('#password').fill(tdata.password)
+		await page.locator('#submit').click()
+
+		})
+
+5. Script for accessing multiple set of data
+
+6. Create json file with multiple set of data. keep the data in an array
+
+example: tdata2.json
+
+	[
+   		 {
+      			"username": "student",
+      			"password": "SuperSecretPassword!",
+      			"url": "https://practicetestautomation.com/practice-test-login/"
+    		},
+
+    		{
+      			"username": "tomsmith12345",
+      			"password": "SuperSecretPassword!123456",
+      			"url": "https://practicetestautomation.com/practice-test-login/"
+    		}
+ 	 ]
+
+
+7. Write the script & call the data from json, your script will run multiple times depending on the set of data provided in json file.
+
+	import tdata from "../testdata/tdata2.json"
+	import {test,expect} from "@playwright/test"
+
+	tdata.forEach(({ username, password, url }, index) => {
+	  test(`Login test case #${index + 1}`, async ({ page }) => {
+    			await page.goto(url);
+    			await page.fill('#username', username);
+   			await page.fill('#password', password);
+    			await page.click('#submit');
+		});
+		});
