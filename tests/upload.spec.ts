@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import path from 'path';
 
-test.only('Uploading files', async({page}) => {
+test('Uploading files', async({page}) => {
 await page.goto('https://testautomationpractice.blogspot.com/')
 
 await page.locator('#singleFileInput').scrollIntoViewIfNeeded()
@@ -16,12 +16,11 @@ expect(status).toContain('Single file selected')
 await page.waitForTimeout(3000)
 })
 
-test.only('Uploading multiple files', async({page}) => {
+test('Uploading multiple files', async({page}) => {
 await page.goto('https://testautomationpractice.blogspot.com/')
 
 await page.locator('#multipleFileInput').scrollIntoViewIfNeeded()
-await page.locator('#multipleFileInput').setInputFiles((path.join(__dirname,'../resume.txt')),path.join(__dirname,''))
-
+await page.locator('#multipleFilesInput').setInputFiles([(path.join(__dirname, '../pw script.txt')),(path.join(__dirname,'../hadlingweblement.txt'))])
 await page.waitForTimeout(3000)
 await page.getByRole('button',{name:'Upload Multiple File'}).click()
 
