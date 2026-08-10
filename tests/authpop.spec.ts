@@ -15,7 +15,7 @@ await page.waitForTimeout(2000)
 
 });
 
-test.only('notification',async({browser})=>{
+test('notification',async({browser})=>{
   const context = await browser.newContext({
 permissions:[]
 

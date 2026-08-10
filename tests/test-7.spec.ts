@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.only('test', async ({ page }) => {
+test('test', async ({ page }) => {
   await page.goto('https://www.premierinn.com/gb/en/account/register.html?intcmp=navbar_register_button');
   await page.getByTestId('CookiePoliciesModal-AcceptAllButton').click();
   await page.getByTestId('DropdownComp-RegisterPIPage-Title-InnerDropdown-menuButton').click();

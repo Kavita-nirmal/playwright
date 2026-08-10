@@ -14,16 +14,16 @@ test('write data', async ({ page }) => {
 
 const book=new excel.Workbook()
 await book.xlsx.readFile('./testdata/data.xlsx')
-const sheet= book.addWorksheet('new1Sheet')
+const sheet= book.addWorksheet('new4Sheet')
 sheet.getRow(5).getCell(5).value='Playwright'
 await book.xlsx.writeFile('./testdata/data.xlsx')
 });   
 
-test.only('write multiple data', async ({ page }) => {
+test('write multiple data', async ({ page }) => {
 
 const book=new excel.Workbook()
 await book.xlsx.readFile('./testdata/data.xlsx')
-const sheet= book.addWorksheet('new1Sheet')
+const sheet= book.addWorksheet('new4Sheet')
 
 
 // Sample data to write
