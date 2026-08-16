@@ -1,6 +1,6 @@
 import { expect, Expect,type Locator, type Page} from "@playwright/test";
 
-class LoginPage{
+export class qspLoginPage{
 
 readonly page: Page
 readonly emailTF: Locator
